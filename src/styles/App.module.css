@@ -10,9 +10,65 @@
   font-family: system-ui, -apple-system, sans-serif;
 }
 
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
 .title {
   margin: 0;
   font-size: 2rem;
   font-weight: 600;
   color: #1a1a1a;
+}
+
+.modeToggle {
+  display: inline-flex;
+  padding: 0.25rem;
+  border-radius: 999px;
+  background: #e2e8f0;
+}
+
+.modeButton {
+  border: none;
+  border-radius: 999px;
+  padding: 0.55rem 1.1rem;
+  background: transparent;
+  color: #475569;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.12s ease,
+    color 0.12s ease;
+}
+
+.modeButton:hover {
+  color: #0f172a;
+}
+
+.modeButtonActive {
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 0.15rem 0.5rem rgba(15, 23, 42, 0.12);
+}
+
+.workspace {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  width: min(100%, 44rem);
+}
+
+@media (min-width: 768px) {
+  .workspace {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 1.5rem;
+  }
 }

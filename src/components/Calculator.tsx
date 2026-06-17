@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useState } from 'react';
+import { formatNumber } from '../utils/calculatorUtils';
 import styles from '../styles/Calculator.module.css';
 
 type Operator = '+' | '−' | '×' | '÷';
@@ -8,12 +9,10 @@ type OperatorMemory = {
   operator: Operator;
 };
 
-type HistoryEntry = {
-  input: string;
-  result: string;
+type CalculatorProps = {
+  onAddHistory: (input: string, result: string) => void;
+  initialValue?: string;
 };
-
-const MAX_HISTORY_ITEMS = 10;
 
 function compute(a: number, b: number, op: Operator): number {
   switch (op) {
@@ -28,23 +27,11 @@ function compute(a: number, b: number, op: Operator): number {
   }
 }
 
-function formatNumber(value: number): string {
-  if (Number.isNaN(value) || !Number.isFinite(value)) {
-    return 'Error';
-  }
-
-  const rounded = Math.round((value + Number.EPSILON) * 1e10) / 1e10;
-  const text = String(rounded);
-
-  return text.length > 14 ? value.toExponential(6) : text;
-}
-
-function Calculator() {
-  const [inputString, setInputString] = useState('0');
+function Calculator({ onAddHistory, initialValue }: CalculatorProps) {
+  const [inputString, setInputString] = useState(initialValue ?? '0');
   const [operatorMemory, setOperatorMemory] = useState<OperatorMemory | null>(null);
   const [waitingForOperand, setWaitingForOperand] = useState(false);
   const [result, setResult] = useState('');
-  const [history, setHistory] = useState<HistoryEntry[]>([]);
 
   const currentValue = useMemo(() => parseFloat(inputString), [inputString]);
   const hasError = inputString === 'Error';
@@ -144,7 +131,6 @@ function Calculator() {
     setOperatorMemory(null);
     setWaitingForOperand(false);
     setResult('');
-    setHistory([]);
   }, []);
 
   const handleOperator = useCallback(
@@ -203,19 +189,14 @@ function Calculator() {
     const calculationInput = `${formatNumber(operatorMemory.value)} ${operatorMemory.operator} ${inputString}`;
 
     if (formatted !== 'Error') {
-      setHistory((current) =>
-        [{ input: calculationInput, result: formatted }, ...current].slice(
-          0,
-          MAX_HISTORY_ITEMS,
-        ),
-      );
+      onAddHistory(calculationInput, formatted);
     }
 
     setResult(formatted);
     setInputString(formatted);
     setOperatorMemory(null);
     setWaitingForOperand(true);
-  }, [hasError, operatorMemory, currentValue, inputString]);
+  }, [hasError, operatorMemory, currentValue, inputString, onAddHistory]);
 
   const expression = useMemo(() => {
     if (operatorMemory === null) {
@@ -234,7 +215,7 @@ function Calculator() {
   const resultDisplay = result || previewResult;
 
   return (
-    <section className={styles.calculator} aria-label="Calculator">
+    <section className={styles.calculator} aria-label="Standard calculator">
       <div className={styles.display} aria-live="polite">
         <output className={styles.expression}>{expression}</output>
         <output
@@ -247,25 +228,6 @@ function Calculator() {
           {hasError ? 'Cannot divide by zero' : resultDisplay ? `= ${resultDisplay}` : '\u00A0'}
         </output>
       </div>
-
-      {history.length > 0 && (
-        <section
-          className={styles.history}
-          aria-label="Calculation history"
-          role="log"
-          aria-live="polite"
-        >
-          <h2 className={styles.historyHeading}>History</h2>
-          <ul className={styles.historyList}>
-            {history.map((entry, index) => (
-              <li key={index} className={styles.historyItem}>
-                <span className={styles.historyInput}>{entry.input}</span>
-                <span className={styles.historyResult}>= {entry.result}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
 
       <div className={styles.keypad}>
         <button type="button" className={styles.function} onClick={handleClear}>

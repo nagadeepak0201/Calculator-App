@@ -1,5 +1,6 @@
 .calculator {
   width: min(100%, 22rem);
+  flex-shrink: 0;
   padding: 1.25rem;
   border-radius: 1.25rem;
   background: linear-gradient(160deg, #1f2937 0%, #111827 100%);
@@ -52,68 +53,22 @@
   font-size: 0.85rem;
 }
 
-.history {
-  max-height: 8rem;
-  margin-bottom: 1rem;
-  padding: 0.65rem 0.75rem;
-  overflow-y: auto;
-  border-radius: 0.75rem;
-  background: rgba(15, 23, 42, 0.45);
-  scrollbar-color: #475569 transparent;
-  scrollbar-width: thin;
+.scientificCalculator {
+  width: min(100%, 24rem);
 }
 
-.history::-webkit-scrollbar {
-  width: 0.4rem;
+.scientificKeypad {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
-.history::-webkit-scrollbar-thumb {
-  border-radius: 999px;
-  background: #475569;
-}
-
-.historyHeading {
-  margin: 0 0 0.5rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #64748b;
-}
-
-.historyList {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.historyItem {
-  display: grid;
-  gap: 0.15rem;
-  padding: 0.45rem 0.55rem;
-  border-radius: 0.5rem;
-  background: rgba(30, 41, 59, 0.55);
-  text-align: right;
-}
-
-.historyInput {
-  font-size: 0.85rem;
-  color: #94a3b8;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.historyResult {
+.scientific {
+  background: #1e3a5f;
+  color: #e0f2fe;
   font-size: 0.95rem;
-  font-weight: 600;
-  color: #38bdf8;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+}
+
+.scientific:hover {
+  background: #2563eb;
 }
 
 .keypad {
@@ -181,6 +136,10 @@
   grid-column: span 2;
 }
 
+.scientificEquals {
+  grid-column: span 2;
+}
+
 @media (max-width: 480px) {
   .calculator {
     padding: 1rem;
@@ -190,12 +149,6 @@
   .display {
     min-height: 5.75rem;
     padding: 0.85rem;
-  }
-
-  .history {
-    max-height: 6.5rem;
-    margin-bottom: 0.85rem;
-    padding: 0.55rem 0.65rem;
   }
 
   .keypad {
