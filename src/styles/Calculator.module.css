@@ -1,0 +1,222 @@
+.calculator {
+  width: min(100%, 22rem);
+  padding: 1.25rem;
+  border-radius: 1.25rem;
+  background: linear-gradient(160deg, #1f2937 0%, #111827 100%);
+  box-shadow:
+    0 1.5rem 3rem rgba(15, 23, 42, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.display {
+  display: grid;
+  gap: 0.35rem;
+  min-height: 6.5rem;
+  margin-bottom: 1rem;
+  padding: 1rem 1.1rem;
+  border-radius: 0.9rem;
+  background: rgba(15, 23, 42, 0.65);
+  color: #f8fafc;
+  text-align: right;
+}
+
+.expression,
+.result {
+  min-height: 1.25rem;
+  font-size: 0.95rem;
+  color: #94a3b8;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.input {
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inputError {
+  color: #f87171;
+}
+
+.result {
+  color: #38bdf8;
+}
+
+.resultError {
+  color: #f87171;
+  font-size: 0.85rem;
+}
+
+.history {
+  max-height: 8rem;
+  margin-bottom: 1rem;
+  padding: 0.65rem 0.75rem;
+  overflow-y: auto;
+  border-radius: 0.75rem;
+  background: rgba(15, 23, 42, 0.45);
+  scrollbar-color: #475569 transparent;
+  scrollbar-width: thin;
+}
+
+.history::-webkit-scrollbar {
+  width: 0.4rem;
+}
+
+.history::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: #475569;
+}
+
+.historyHeading {
+  margin: 0 0 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.historyList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.historyItem {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.45rem 0.55rem;
+  border-radius: 0.5rem;
+  background: rgba(30, 41, 59, 0.55);
+  text-align: right;
+}
+
+.historyInput {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.historyResult {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #38bdf8;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.keypad button {
+  min-height: 3.25rem;
+  border: none;
+  border-radius: 0.85rem;
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 0.12s ease,
+    background-color 0.12s ease,
+    box-shadow 0.12s ease;
+}
+
+.keypad button:active {
+  transform: scale(0.97);
+}
+
+.digit {
+  background: #334155;
+  color: #f8fafc;
+}
+
+.digit:hover {
+  background: #475569;
+}
+
+.function {
+  background: #64748b;
+  color: #0f172a;
+}
+
+.function:hover {
+  background: #94a3b8;
+}
+
+.operator {
+  background: #f59e0b;
+  color: #111827;
+}
+
+.operator:hover {
+  background: #fbbf24;
+}
+
+.equals {
+  grid-column: span 2;
+  background: #2563eb;
+  color: #eff6ff;
+}
+
+.equals:hover {
+  background: #3b82f6;
+}
+
+.zero {
+  grid-column: span 2;
+}
+
+@media (max-width: 480px) {
+  .calculator {
+    padding: 1rem;
+    border-radius: 1rem;
+  }
+
+  .display {
+    min-height: 5.75rem;
+    padding: 0.85rem;
+  }
+
+  .history {
+    max-height: 6.5rem;
+    margin-bottom: 0.85rem;
+    padding: 0.55rem 0.65rem;
+  }
+
+  .keypad {
+    gap: 0.5rem;
+  }
+
+  .keypad button {
+    min-height: 2.85rem;
+    font-size: 1rem;
+    border-radius: 0.75rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .calculator {
+    width: 24rem;
+    padding: 1.5rem;
+  }
+
+  .keypad button {
+    min-height: 3.5rem;
+    font-size: 1.15rem;
+  }
+}
